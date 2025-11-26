@@ -21,28 +21,28 @@ export default function MetricCard({
     color = 'neutral'
 }: Props) {
     const getTrendColor = () => {
-        if (trend === 'up') return 'text-emerald-400';
-        if (trend === 'down') return 'text-rose-400';
-        return 'text-neutral-400';
+        if (trend === 'up') return '#00a651';
+        if (trend === 'down') return '#dc2626';
+        return '#6b7280';
     };
 
     const getAccentColor = () => {
         switch (color) {
-            case 'green': return 'bg-emerald-500';
-            case 'blue': return 'bg-blue-500';
-            case 'red': return 'bg-rose-500';
-            default: return 'bg-neutral-500';
+            case 'green': return '#00a651';
+            case 'blue': return '#0071CE';
+            case 'red': return '#dc2626';
+            default: return '#6b7280';
         }
     };
 
     return (
-        <div className="glass-panel p-6 rounded-xl relative overflow-hidden group">
-            <div className={`absolute top-0 left-0 w-1 h-full ${getAccentColor()} opacity-50 group-hover:opacity-100 transition-opacity`}></div>
+        <div className="glass-panel p-6 rounded-xl relative overflow-hidden group shadow-md">
+            <div className="absolute top-0 left-0 w-1 h-full opacity-70 group-hover:opacity-100 transition-opacity" style={{ backgroundColor: getAccentColor() }}></div>
 
             <div className="flex justify-between items-start mb-4">
-                <h3 className="text-neutral-400 font-medium text-sm uppercase tracking-wide">{title}</h3>
+                <h3 className="text-gray-600 font-semibold text-sm uppercase tracking-wide">{title}</h3>
                 {trend && (
-                    <div className={`flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full bg-neutral-800 border border-neutral-700 ${getTrendColor()}`}>
+                    <div className="flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full bg-gray-100 border border-gray-200" style={{ color: getTrendColor() }}>
                         <span>{trend === 'up' ? '↑' : trend === 'down' ? '↓' : '→'}</span>
                         <span>{trendValue}</span>
                     </div>
@@ -50,12 +50,12 @@ export default function MetricCard({
             </div>
 
             <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold text-white tracking-tight">{value}</span>
-                {subValue && <span className="text-neutral-500 text-sm">{subValue}</span>}
+                <span className="text-4xl font-bold text-gray-900 tracking-tight">{value}</span>
+                {subValue && <span className="text-gray-500 text-sm font-medium">{subValue}</span>}
             </div>
 
             {trendLabel && (
-                <p className="mt-2 text-xs text-neutral-500">
+                <p className="mt-3 text-xs text-gray-600 font-medium">
                     {trendLabel}
                 </p>
             )}

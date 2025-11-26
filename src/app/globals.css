@@ -1,15 +1,13 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --card-bg: #171717;
-  --accent-green: #00ff9d;
-  --accent-blue: #00d2ff;
-  --accent-red: #ff4d4d;
-  --border-color: #333333;
+  --background: #f5f5f5;
+  --foreground: #2e2e2e;
+  --card-bg: #ffffff;
+  --accent-blue: #0071CE;
+  --accent-yellow: #FFC220;
+  --accent-green: #00a651;
+  --border-color: #e0e0e0;
 }
 
 body {
@@ -22,15 +20,15 @@ body {
 
 @layer utilities {
   .glass-panel {
-    @apply bg-neutral-900/80 backdrop-blur-md border border-neutral-800 shadow-xl;
+    @apply bg-white/95 backdrop-blur-sm border border-gray-200 shadow-lg;
   }
-  
+
   .text-glow-green {
-    text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+    text-shadow: 0 0 10px rgba(0, 166, 81, 0.3);
   }
-  
+
   .text-glow-blue {
-    text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+    text-shadow: 0 0 10px rgba(0, 113, 206, 0.3);
   }
 }
 
@@ -40,14 +38,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: #f0f0f0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: #c0c0c0;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #444;
+  background: #a0a0a0;
 }

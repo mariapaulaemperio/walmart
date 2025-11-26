@@ -75,5 +75,23 @@ export const mockMetrics: PerformanceMetrics = {
     baseline: 12,
     trend: 'down',
   },
-  profitImpact: 14500, // $14,500
+  profitImpact: 850000, // ₱850,000
 };
+
+export const historicalTrends = [
+  { date: 'Nov 18', spoilage: 4.8, stockOuts: 12 },
+  { date: 'Nov 19', spoilage: 4.5, stockOuts: 10 },
+  { date: 'Nov 20', spoilage: 4.2, stockOuts: 8 },
+  { date: 'Nov 21', spoilage: 3.8, stockOuts: 9 },
+  { date: 'Nov 22', spoilage: 3.2, stockOuts: 5 },
+  { date: 'Nov 23', spoilage: 2.8, stockOuts: 4 },
+  { date: 'Nov 24', spoilage: 2.4, stockOuts: 3 },
+];
+
+export const shipmentDistribution = [
+  { storeId: 'ST-104', quantity: 650 },
+  { storeId: 'ST-209', quantity: 920 },
+  { storeId: 'ST-315', quantity: 50 },
+  { storeId: 'ST-402', quantity: 400 },
+  { storeId: 'ST-505', quantity: 280 },
+];

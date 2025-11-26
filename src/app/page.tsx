@@ -3,20 +3,28 @@ import PrescriptiveTable from '@/components/PrescriptiveTable';
 import MetricCard from '@/components/MetricCard';
 import SpoilageGauge from '@/components/SpoilageGauge';
 import ProfitImpact from '@/components/ProfitImpact';
+import TrendChart from '@/components/TrendChart';
+import ShipmentDistributionChart from '@/components/ShipmentDistributionChart';
+import AnalysisSection from '@/components/AnalysisSection';
 import { mockRecommendations, mockMetrics } from '@/data/mockData';
 
 export default function Dashboard() {
   return (
-    <main className="min-h-screen bg-black p-4 md:p-8 text-white bg-[url('/grid-pattern.svg')] bg-fixed">
+    <main className="min-h-screen bg-gray-50 p-4 md:p-8 text-gray-900">
       {/* Header */}
       <header className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white">
+          <h1 className="text-3xl font-bold tracking-tight" style={{ color: '#0071CE' }}>
             Warehouse Command Center
           </h1>
-          <p className="text-neutral-400 mt-1">
-            Optimal Action Dashboard • <span className="text-emerald-400">Live Pilot Mode</span>
-          </p>
+          <div className="mt-1">
+            <p className="text-gray-600">
+              Optimal Action Dashboard • <span className="font-semibold" style={{ color: '#FFC220' }}>Live Pilot Mode</span>
+            </p>
+            <p className="text-xs text-gray-500 mt-2 max-w-xl">
+              <span className="font-semibold text-gray-700">Core Objective:</span> Deliver a Data-Driven Shipment Schedule that minimizes spoilage of perishable goods and reduces stock-outs of key non-perishable items.
+            </p>
+          </div>
         </div>
         <div className="flex items-center gap-4">
           <div className="text-right hidden md:block">
@@ -55,10 +63,17 @@ export default function Dashboard() {
               </div>
             </div>
           </div>
+
+          {/* Trend Chart */}
+          <TrendChart />
+
+          {/* Shipment Distribution Chart */}
+          <ShipmentDistributionChart />
         </section>
 
         {/* Section 2: Performance Metrics (Sidebar) */}
         <section className="lg:col-span-4 flex flex-col gap-6">
+          <AnalysisSection />
           <ProfitImpact amount={mockMetrics.profitImpact} />
 
           <SpoilageGauge
